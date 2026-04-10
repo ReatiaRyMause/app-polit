@@ -45,12 +45,8 @@ Accede en `http://localhost:3000` con `admin@demo.com` / `admin123`.
 | Módulo | Descripción |
 |--------|-------------|
 | Dashboard | KPIs, briefing IA, Ventana de Overton |
-| Opinión Pública | Perfil de candidato, termómetro de legitimidad |
 | Social Listening | Pipeline de ingesta, análisis IA, alertas |
-| Tendencias | Google Trends, jerarquía de tendencias |
 | Segmentación | Golden Ratio IA, micro/macro segmentación |
-| Mapa de Campo | Zonas censadas, GeoJSON |
-| Encuestas | Creación, importación Excel, dashboards |
 | Análisis de Publicaciones | Análisis IA de posts con visión |
 | CRM Político | Ciudadanos, perfiles psicográficos |
 | Reportes PDF | Briefing, campo, encuestas |
