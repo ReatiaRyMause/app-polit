@@ -1,0 +1,269 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Autenticación ───────────────────────────────────────────────
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      Role     @default(ANALISTA)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  zonasCensadas ZonaCenso[]
+  encuestas     Encuesta[]
+  ciudadanos    Ciudadano[]
+}
+
+enum Role {
+  ADMIN
+  ESTRATEGA
+  ANALISTA
+  ENCUESTADOR
+}
+
+// ─── Candidato / Prospecto ───────────────────────────────────────
+
+model Candidato {
+  id                   String   @id @default(cuid())
+  nombre               String
+  partido              String?
+  cargo                String?
+  foto                 String?
+  trayectoria          String?
+  // Scores 0-100
+  scoreAceptacionCiudadana  Int @default(0)
+  scoreAceptacionPartido    Int @default(0)
+  scorePreparacionCognitiva Int @default(0)
+  scoreCompetencias         Int @default(0)
+  scorePsicologico          Int @default(0)
+  scoreTrayectoria          Int @default(0)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  encuestas Encuesta[]
+}
+
+// ─── Encuestas ───────────────────────────────────────────────────
+
+model Encuesta {
+  id          String        @id @default(cuid())
+  titulo      String
+  tipo        TipoEncuesta
+  zona        Zona
+  estado      EstadoEncuesta @default(BORRADOR)
+  candidatoId String?
+  candidato   Candidato?    @relation(fields: [candidatoId], references: [id])
+  creadoPor   User          @relation(fields: [userId], references: [id])
+  userId      String
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  preguntas   Pregunta[]
+  respuestas  Respuesta[]
+}
+
+enum TipoEncuesta {
+  VIVIENDA
+  SMS
+  ONLINE
+  FOCUS_GROUP
+  ENTREVISTA
+}
+
+enum EstadoEncuesta {
+  BORRADOR
+  ACTIVA
+  CERRADA
+}
+
+enum Zona {
+  URBANA
+  RURAL
+  MIXTA
+}
+
+model Pregunta {
+  id          String   @id @default(cuid())
+  encuestaId  String
+  encuesta    Encuesta @relation(fields: [encuestaId], references: [id], onDelete: Cascade)
+  texto       String
+  tipo        TipoPregunta
+  opciones    String[] // JSON array de opciones para selección múltiple
+  orden       Int      @default(0)
+}
+
+enum TipoPregunta {
+  ABIERTA
+  ESCALA
+  OPCION_MULTIPLE
+  SI_NO
+}
+
+model Respuesta {
+  id          String   @id @default(cuid())
+  encuestaId  String
+  encuesta    Encuesta @relation(fields: [encuestaId], references: [id], onDelete: Cascade)
+  datos       Json     // { preguntaId: respuesta }
+  zona        Zona?
+  seccion     String?  // sección electoral
+  createdAt   DateTime @default(now())
+}
+
+// ─── Mapa de Campo ───────────────────────────────────────────────
+
+model ZonaCenso {
+  id           String      @id @default(cuid())
+  nombre       String
+  lat          Float
+  lng          Float
+  status       StatusZona  @default(PENDIENTE)
+  encuestador  String?
+  notas        String?
+  fecha        DateTime?
+  seccionElectoral String?
+  municipio    String?
+  estado       String?
+  asignadoA    User?       @relation(fields: [userId], references: [id])
+  userId       String?
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+}
+
+enum StatusZona {
+  CENSADA
+  PENDIENTE
+  ALERTA
+}
+
+// ─── Keywords / Social Listening ─────────────────────────────────
+
+model Keyword {
+  id        String   @id @default(cuid())
+  palabra   String   @unique
+  zona      Zona     @default(MIXTA)
+  urgencia  Int      @default(5)
+  activa    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  menciones Mencion[]
+}
+
+model Mencion {
+  id          String   @id @default(cuid())
+  keywordId   String
+  keyword     Keyword  @relation(fields: [keywordId], references: [id], onDelete: Cascade)
+  fuente      Fuente
+  texto       String
+  sentimiento Float    @default(0) // -1 a 1
+  zona        Zona?
+  url         String?
+  fecha       DateTime @default(now())
+  // Campos de IA (Fase 3)
+  emocion        String?
+  tema           String?
+  resumen        String?
+  esAstroturfing Boolean @default(false)
+  analizadoConIA Boolean @default(false)
+}
+
+enum Fuente {
+  TWITTER
+  FACEBOOK
+  YOUTUBE
+  REDDIT
+  NOTICIAS
+  OTRO
+}
+
+// ─── Segmentos ───────────────────────────────────────────────────
+
+model Segmento {
+  id            String   @id @default(cuid())
+  nombre        String
+  zona          Zona
+  preocupacion  String
+  sentimiento   Float    @default(0)
+  tamano        Int      @default(0)
+  prioridad     Prioridad @default(MEDIA)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  ciudadanos    Ciudadano[]
+}
+
+enum Prioridad {
+  ALTA
+  MEDIA
+  BAJA
+}
+
+// ─── CRM Político ────────────────────────────────────────────
+
+model Ciudadano {
+  id               String   @id @default(cuid())
+  nombre           String
+  telefono         String?
+  email            String?
+  zona             Zona
+  seccionElectoral String?
+  municipio        String?
+  estado           String?
+  // Perfil psicográfico
+  segmentoId       String?
+  segmento         Segmento? @relation(fields: [segmentoId], references: [id])
+  afinidad         Int       @default(5)  // 1-10
+  conservadurismo  Int       @default(5)  // 1-10 (1=progresista, 10=conservador)
+  prioridadGasto   String?   // seguridad | educación | salud | infraestructura
+  notas            String?
+  // Registro
+  registradoPor    User      @relation(fields: [userId], references: [id])
+  userId           String
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  interacciones    Interaccion[]
+}
+
+model Interaccion {
+  id           String          @id @default(cuid())
+  ciudadanoId  String
+  ciudadano    Ciudadano       @relation(fields: [ciudadanoId], references: [id], onDelete: Cascade)
+  tipo         TipoInteraccion
+  notas        String?
+  resultado    String?         // positivo | neutral | negativo
+  fecha        DateTime        @default(now())
+  registradoPor String?
+}
+
+enum TipoInteraccion {
+  VISITA
+  LLAMADA
+  EVENTO
+  WHATSAPP
+  EMAIL
+  OTRO
+}
+
+model Alerta {
+  id        String      @id @default(cuid())
+  nivel     NivelAlerta
+  titulo    String
+  desc      String
+  resuelta  Boolean     @default(false)
+  createdAt DateTime    @default(now())
+}
+
+enum NivelAlerta {
+  CRITICAL
+  WARNING
+  INFO
+}

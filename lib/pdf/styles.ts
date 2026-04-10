@@ -1,0 +1,72 @@
+import { StyleSheet } from "@react-pdf/renderer";
+
+export const colors = {
+  primary:   "#6366f1",
+  dark:      "#0f172a",
+  card:      "#1e293b",
+  border:    "#334155",
+  text:      "#f1f5f9",
+  muted:     "#94a3b8",
+  green:     "#22c55e",
+  yellow:    "#f59e0b",
+  red:       "#ef4444",
+  blue:      "#3b82f6",
+};
+
+export const base = StyleSheet.create({
+  page: {
+    backgroundColor: colors.dark,
+    padding: 40,
+    fontFamily: "Helvetica",
+    color: colors.text,
+  },
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 28,
+    paddingBottom: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  logo: {
+    width: 32, height: 32,
+    backgroundColor: colors.primary,
+    borderRadius: 6,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  logoText:  { color: "#fff", fontSize: 12, fontFamily: "Helvetica-Bold" },
+  title:     { fontSize: 20, fontFamily: "Helvetica-Bold", color: colors.text },
+  subtitle:  { fontSize: 10, color: colors.muted, marginTop: 2 },
+  section:   { marginBottom: 20 },
+  sectionTitle: { fontSize: 11, fontFamily: "Helvetica-Bold", color: colors.primary, marginBottom: 10, textTransform: "uppercase", letterSpacing: 1 },
+  card: {
+    backgroundColor: colors.card,
+    borderRadius: 8,
+    padding: 14,
+    marginBottom: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  row:       { flexDirection: "row", gap: 10 },
+  col:       { flex: 1 },
+  label:     { fontSize: 8, color: colors.muted, marginBottom: 3, textTransform: "uppercase", letterSpacing: 0.5 },
+  value:     { fontSize: 11, color: colors.text },
+  valueLg:   { fontSize: 22, fontFamily: "Helvetica-Bold", color: colors.text },
+  badge: {
+    paddingHorizontal: 8, paddingVertical: 3,
+    borderRadius: 4, fontSize: 8,
+    fontFamily: "Helvetica-Bold",
+    alignSelf: "flex-start",
+  },
+  divider:   { borderBottomWidth: 1, borderBottomColor: colors.border, marginVertical: 12 },
+  footer: {
+    position: "absolute", bottom: 24, left: 40, right: 40,
+    flexDirection: "row", justifyContent: "space-between",
+    borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 8,
+  },
+  footerText: { fontSize: 8, color: colors.muted },
+  bar: { height: 6, borderRadius: 3 },
+  barBg: { backgroundColor: colors.border, borderRadius: 3, height: 6 },
+});

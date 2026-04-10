@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+/* ── Tokens de color — modo claro ────────────────────────────── */
+:root {
+  --font-sans: var(--font-geist);
+
+  /* Fondos */
+  --bg:        #f1f5f9;
+  --bg-card:   #ffffff;
+  --bg-card2:  #f8fafc;
+  --bg-input:  #f8fafc;
+  --bg-hover:  #f1f5f9;
+
+  /* Bordes */
+  --border:    #e2e8f0;
+  --border2:   #cbd5e1;
+
+  /* Textos */
+  --text:         #0f172a;
+  --text-muted:   #475569;
+  --text-subtle:  #94a3b8;
+
+  /* Acento */
+  --primary:    #6366f1;
+  --primary-bg: #eef2ff;
+  --primary-border: #c7d2fe;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* ── Overrides de Tailwind para modo claro ───────────────────── */
+
+/* El sidebar se queda oscuro — solo afecta el main */
+main .bg-gray-950 { background-color: var(--bg) !important; }
+main .bg-gray-900 { background-color: var(--bg-card) !important; }
+main .bg-gray-800 { background-color: var(--bg-card2) !important; }
+main .bg-gray-700 { background-color: #e2e8f0 !important; }
+
+main .border-gray-800 { border-color: var(--border) !important; }
+main .border-gray-700 { border-color: var(--border2) !important; }
+
+main .text-white   { color: var(--text) !important; }
+main .text-gray-100 { color: #1e293b !important; }
+main .text-gray-200 { color: #334155 !important; }
+main .text-gray-300 { color: var(--text-muted) !important; }
+main .text-gray-400 { color: #64748b !important; }
+main .text-gray-500 { color: var(--text-subtle) !important; }
+main .text-gray-600 { color: #94a3b8 !important; }
+
+main .hover\:bg-gray-800:hover { background-color: var(--bg-hover) !important; }
+main .hover\:bg-gray-700:hover { background-color: #e2e8f0 !important; }
+
+main .divide-gray-800 > * + * { border-color: var(--border) !important; }
+
+/* Inputs */
+main input:not([type="range"]):not([type="checkbox"]),
+main textarea,
+main select {
+  background-color: var(--bg-input) !important;
+  border-color: var(--border2) !important;
+  color: var(--text) !important;
+}
+main input::placeholder,
+main textarea::placeholder {
+  color: var(--text-subtle) !important;
+}
+main input:focus,
+main textarea:focus,
+main select:focus {
+  border-color: var(--primary) !important;
+  outline: none;
+}
+
+/* Colores semánticos — ajustados para fondo claro */
+main .bg-indigo-950 { background-color: #eef2ff !important; }
+main .bg-indigo-900 { background-color: #e0e7ff !important; }
+main .text-indigo-400 { color: #4f46e5 !important; }
+main .text-indigo-300 { color: #4338ca !important; }
+main .border-indigo-900 { border-color: #c7d2fe !important; }
+main .border-indigo-800 { border-color: #a5b4fc !important; }
+main .border-indigo-700 { border-color: #818cf8 !important; }
+
+main .bg-green-950 { background-color: #f0fdf4 !important; }
+main .bg-green-900 { background-color: #dcfce7 !important; }
+main .text-green-400 { color: #16a34a !important; }
+main .text-green-300 { color: #15803d !important; }
+main .border-green-800 { border-color: #86efac !important; }
+
+main .bg-red-950 { background-color: #fff1f2 !important; }
+main .bg-red-900 { background-color: #ffe4e6 !important; }
+main .text-red-400 { color: #dc2626 !important; }
+main .text-red-300 { color: #b91c1c !important; }
+main .border-red-800 { border-color: #fca5a5 !important; }
+
+main .bg-yellow-950 { background-color: #fefce8 !important; }
+main .bg-yellow-900 { background-color: #fef9c3 !important; }
+main .text-yellow-400 { color: #ca8a04 !important; }
+main .text-yellow-300 { color: #a16207 !important; }
+main .border-yellow-800 { border-color: #fde047 !important; }
+
+main .bg-blue-950 { background-color: #eff6ff !important; }
+main .bg-blue-900 { background-color: #dbeafe !important; }
+main .text-blue-400 { color: #2563eb !important; }
+main .text-blue-300 { color: #1d4ed8 !important; }
+
+main .bg-purple-950 { background-color: #faf5ff !important; }
+main .bg-purple-900 { background-color: #f3e8ff !important; }
+main .text-purple-300 { color: #7c3aed !important; }
+
+main .bg-orange-950 { background-color: #fff7ed !important; }
+main .bg-orange-900 { background-color: #ffedd5 !important; }
+main .text-orange-300 { color: #c2410c !important; }
+
+main .bg-sky-900 { background-color: #e0f2fe !important; }
+main .text-sky-300 { color: #0284c7 !important; }
+
+/* Botones primarios — se conservan */
+main .bg-indigo-600 { background-color: #4f46e5 !important; }
+main .bg-indigo-600:hover,
+main .hover\:bg-indigo-700:hover { background-color: #4338ca !important; }
+
+/* Sliders — color indigo conservado */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(99,102,241,0.4);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+input[type="range"]::-moz-range-thumb {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #6366f1;
+  border: 2px solid white;
+  cursor: pointer;
+}
+
+/* ── Leaflet ─────────────────────────────────────────────────── */
+.leaflet-pane, .leaflet-tile, .leaflet-marker-icon,
+.leaflet-marker-shadow, .leaflet-tile-container,
+.leaflet-map-pane svg, .leaflet-map-pane canvas,
+.leaflet-zoom-box, .leaflet-image-layer, .leaflet-layer {
+  position: absolute; left: 0; top: 0;
+}
+.leaflet-container { overflow: hidden; }
+.leaflet-tile, .leaflet-marker-icon, .leaflet-marker-shadow {
+  -webkit-user-select: none; user-select: none;
+}
+.leaflet-tooltip-dark {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  color: #f1f5f9;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+.leaflet-tooltip-dark::before { border-top-color: #334155; }
